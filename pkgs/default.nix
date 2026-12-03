@@ -1,5 +1,8 @@
 { pkgs, ... }:
 let
+  age = pkgs.callPackage ./age { };
+  age-plugin-yubikey = pkgs.callPackage ./age-plugin-yubikey { };
+  rage = pkgs.callPackage ./rage { };
   nix-shell-builtin = pkgs.callPackage ./nix-shell-builtin { };
   mcp-hub = pkgs.callPackage ./mcp-hub { };
   plover = pkgs.callPackage ./plover { };
@@ -10,6 +13,9 @@ let
   typescript-svelte-plugin = pkgs.callPackage ./typescript-svelte-plugin { };
 in
 {
+  inherit age;
+  inherit age-plugin-yubikey;
+  inherit rage;
   inherit nix-shell-builtin;
   inherit mcp-hub;
   inherit plover;
