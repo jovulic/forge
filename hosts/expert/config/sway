@@ -130,8 +130,8 @@ input "type:keyboard" {
     # Bind clipboard menu.
     bindsym $mod+p exec dclipboard
 
-    # Bind gopass menu.
-    bindsym $mod+o exec dgopass
+    # Bind passage menu.
+    bindsym $mod+o exec dpassage
 
     # Bind screenshot menu.
     bindsym $mod+i exec dscreenshot

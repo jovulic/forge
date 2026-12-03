@@ -151,8 +151,8 @@ input "9580:100:HUION_Huion_Tablet_H420X" map_to_output "DP-1"
     # Bind clipboard menu.
     bindsym $mod+p exec dclipboard
 
-    # Bind gopass menu.
-    bindsym $mod+o exec dgopass
+    # Bind passage menu.
+    bindsym $mod+o exec dpassage
 
     # Bind screenshot menu.
     bindsym $mod+i exec dscreenshot
