@@ -19,6 +19,7 @@ with lib;
     };
   };
   config = mkIf cfg.enable {
+    services.pcscd.enable = true;
     environment.systemPackages = [
       pkgs.yubikey-manager
     ];
