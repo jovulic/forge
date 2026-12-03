@@ -28,6 +28,9 @@ with lib;
           pinentry = "${pkgs.pinentry-qt}";
         };
       };
+      ".gnupg/scdaemon.conf" = {
+        source = ./gnupg-scdaemon.conf;
+      };
       ".ssh/_config" = {
         text = "dummy";
         onChange = ''
