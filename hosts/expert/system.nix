@@ -108,6 +108,7 @@ nixpkgs.lib.nixosSystem {
         users.users.me = {
           openssh.authorizedKeys.keys = [
             "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIJeIrKnibnMj3b2aPkBtMhW8kl+qrDx3ZvASsKsKyTIAAAAABHNzaDo= jovulic@gmail.com (primary 17742648)"
+            "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIN0WzyXeDnt40cL5WSkWYuCX4nSomoIDj4ocTIU5St0iAAAABHNzaDo= jovulic@gmail.com (secondary 37277509)"
             "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDGdXDo+F2+TVAwH3CLJnK2SUIJR/6HvBeHEcfQbYxjk cardno:17_742_648"
           ];
         };
