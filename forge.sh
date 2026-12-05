@@ -12,7 +12,7 @@ case $1 in
 "run")
   shift
   pushd "$WORKDIR" >/dev/null || exit
-  cli "$@"
+  direnv exec "$WORKDIR" cli "$@"
   popd >/dev/null || exit
   ;;
 "inspect")
