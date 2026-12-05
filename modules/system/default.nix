@@ -47,7 +47,6 @@
     ./git.nix
     ./golang.nix
     ./google-chrome.nix
-    ./gopass.nix
     ./gparted.nix
     ./gpgssh.nix
     ./gpu.nix
