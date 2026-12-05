@@ -31,20 +31,24 @@ with lib;
       ".gnupg/scdaemon.conf" = {
         source = ./gnupg-scdaemon.conf;
       };
-      ".ssh/_config" = {
-        text = "dummy";
-        onChange = ''
-          cp ${./ssh-config} ~/.ssh/config
-          chmod 600 ~/.ssh/config
-        '';
+      ".ssh/config.d/forge.conf" = {
+        source = ./ssh-config;
       };
-      ".ssh/_id_ed25519" = {
-        text = "dummy";
-        onChange = ''
-          cp ${./ssh-id-ed25519} ~/.ssh/id_ed25519
-          chmod 644 ~/.ssh/id_ed25519
-        '';
+      ".ssh/id_ed25519" = {
+        source = ./ssh-id-ed25519;
       };
     };
+
+    home.activation.ensureSshConfigInclude = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      mkdir -p "$HOME/.ssh/config.d"
+      chmod 700 "$HOME/.ssh" "$HOME/.ssh/config.d"
+      if [ ! -f "$HOME/.ssh/config" ]; then
+        printf 'Include ~/.ssh/config.d/*.conf\n' > "$HOME/.ssh/config"
+        chmod 600 "$HOME/.ssh/config"
+      elif ! grep -qFx 'Include ~/.ssh/config.d/*.conf' "$HOME/.ssh/config"; then
+        printf '\nInclude ~/.ssh/config.d/*.conf\n' >> "$HOME/.ssh/config"
+        chmod 600 "$HOME/.ssh/config"
+      fi
+    '';
   };
 }

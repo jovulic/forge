@@ -1,21 +1,25 @@
 Host cirrus.lan
   User root
+  IdentityAgent SSH_AUTH_SOCK
   IdentityFile ~/.ssh/id_ed25519
 
 Host 192.168.1.1
   User root
+  IdentityAgent SSH_AUTH_SOCK
   IdentityFile ~/.ssh/id_ed25519
 
 Host flint.lan
   User root
   PubkeyAcceptedAlgorithms +ssh-rsa
   HostkeyAlgorithms +ssh-rsa
+  IdentityAgent SSH_AUTH_SOCK
   IdentityFile ~/.ssh/id_ed25519
 
 Host 192.168.1.2
   User root
   PubkeyAcceptedAlgorithms +ssh-rsa
   HostkeyAlgorithms +ssh-rsa
+  IdentityAgent SSH_AUTH_SOCK
   IdentityFile ~/.ssh/id_ed25519
 
 Host localhost
@@ -24,10 +28,10 @@ Host localhost
   ControlMaster no
 
 Host *
+  IdentityAgent none
   IdentitiesOnly yes
-  IdentityFile ~/.ssh/id_ed25519_sk_primary
-  IdentityFile ~/.ssh/id_ed25519_sk_secondary
-  IdentityFile ~/.ssh/id_ed25519
+  IdentityFile ~/.ssh/id_ed25519_sk_rk_primary
+  IdentityFile ~/.ssh/id_ed25519_sk_rk_secondary
   ControlMaster auto
   ControlPath ~/.ssh/cm-%C
   ControlPersist 15m
