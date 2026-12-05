@@ -8,7 +8,11 @@
 	line-numbers = true
 
 [gpg]
-	program = "@gnupg@/bin/gpg2"
+	format = ssh
+
+[gpg "ssh"]
+	program = "@git_ssh_sign@"
+	allowedSignersFile = "~/.ssh/allowed_signers"
 
 [interactive]
 	diffFilter = "@delta@/bin/delta --color-only"

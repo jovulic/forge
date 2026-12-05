@@ -10,4 +10,4 @@
 [user]
 	email = "jovulic@gmail.com"
 	name = "Josip Vulic"
-	signingkey = "0x146EF8E433C7A0C4"
+	signingkey = "~/.ssh/id_ed25519_sk_rk_primary"
