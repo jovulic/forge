@@ -19,6 +19,7 @@
     "backlight",
     "battery",
     "clock",
+    "custom/notification",
     "tray"
   ],
   "sway/workspaces": {
@@ -143,4 +144,24 @@
     "on-click": "pavucontrol",
     "tooltip-format": "{icon} {desc} | Vol: {volume}%\nMic: {source_desc} | Vol: {source_volume}%"
   },
+  "custom/notification": {
+    "tooltip": false,
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "<span foreground='#f38ba8'><sup></sup></span>",
+      "none": "",
+      "dnd-notification": "<span foreground='#f38ba8'><sup></sup></span>",
+      "dnd-none": "",
+      "inhibited-notification": "<span foreground='#f38ba8'><sup></sup></span>",
+      "inhibited-none": "",
+      "dnd-inhibited-notification": "<span foreground='#f38ba8'><sup></sup></span>",
+      "dnd-inhibited-none": ""
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  }
 }

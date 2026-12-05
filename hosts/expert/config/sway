@@ -144,6 +144,10 @@ input "type:keyboard" {
 
     # Bind swaylock
     bindsym $mod+x exec swaylock -f -c 000000
+
+    # Bind SwayNC notification center and Do Not Disturb
+    bindsym $mod+n exec swaync-client -t -sw
+    bindsym $mod+Shift+n exec swaync-client -d -sw
 #
 # Moving around:
 #

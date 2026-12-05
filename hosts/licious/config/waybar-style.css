@@ -65,6 +65,7 @@ window#waybar.hidden {
 #network,
 #pulseaudio,
 #custom-media,
+#custom-notification,
 #tray,
 #mode,
 #idle_inhibitor,
@@ -175,6 +176,10 @@ label:focus {
 
 #temperature.critical {
   color: #f38ba8; /* Soft red */
+}
+
+#custom-notification {
+  color: #74c7ec; /* Sapphire */
 }
 
 #tray {

@@ -33,7 +33,7 @@ with lib;
           BindsTo = "sway-session.target";
           After = [
             "sway-session.target"
-            "mako.service"
+            "swaync.service"
           ];
         };
         Service = {

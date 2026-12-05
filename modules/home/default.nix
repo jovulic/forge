@@ -34,6 +34,7 @@
     ./screenshot
     ./steam.nix
     ./sway
+    ./swaync
     ./systemd.nix
     ./taskwarrior.nix
     ./terminal.nix
