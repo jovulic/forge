@@ -1,23 +1,33 @@
 Host cirrus.lan
   User root
+  IdentityFile ~/.ssh/id_ed25519
 
 Host 192.168.1.1
   User root
+  IdentityFile ~/.ssh/id_ed25519
 
 Host flint.lan
   User root
   PubkeyAcceptedAlgorithms +ssh-rsa
   HostkeyAlgorithms +ssh-rsa
+  IdentityFile ~/.ssh/id_ed25519
 
 Host 192.168.1.2
   User root
   PubkeyAcceptedAlgorithms +ssh-rsa
   HostkeyAlgorithms +ssh-rsa
+  IdentityFile ~/.ssh/id_ed25519
 
 Host localhost
   StrictHostKeyChecking no
   UserKnownHostsFile /dev/null
+  ControlMaster no
 
 Host *
   IdentitiesOnly yes
+  IdentityFile ~/.ssh/id_ed25519_sk_primary
+  IdentityFile ~/.ssh/id_ed25519_sk_secondary
   IdentityFile ~/.ssh/id_ed25519
+  ControlMaster auto
+  ControlPath ~/.ssh/cm-%C
+  ControlPersist 15m
