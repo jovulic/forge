@@ -2,6 +2,7 @@
   pkgs,
   unstablepkgs,
   mypkgs,
+  mylib,
   name,
   home-manager,
   chaotic,
@@ -10,7 +11,7 @@
 home-manager.lib.homeManagerConfiguration {
   inherit pkgs;
   extraSpecialArgs = {
-    inherit unstablepkgs mypkgs chaotic;
+    inherit unstablepkgs mypkgs mylib chaotic;
   };
   modules = [
     (
