@@ -42,6 +42,10 @@ apply_system() {
 		command+=("${args[host]}")
 	fi
 
+	if [[ -n "${args['--no-eval-cache']}" ]]; then
+		command+=("--" "--no-eval-cache")
+	fi
+
 	"${command[@]}"
 }
 
@@ -81,6 +85,10 @@ apply_home() {
 
 	if [[ -n "${args[host]}" ]]; then
 		command+=("${args[host]}")
+	fi
+
+	if [[ -n "${args['--no-eval-cache']}" ]]; then
+		command+=("--" "--no-eval-cache")
 	fi
 
 	"${command[@]}"

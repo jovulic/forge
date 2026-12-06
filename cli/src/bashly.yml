@@ -26,6 +26,8 @@ commands:
         help: Display tracebacks on errors.
       - long: --debug
         help: Show debug information, including activation logs and verbose outputs.
+      - long: --no-eval-cache
+        help: Disable Nix flake evaluation cache.
     dependencies: [figlet]
   - name: update
     help: Update flake dependencies.

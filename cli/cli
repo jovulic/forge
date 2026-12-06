@@ -114,6 +114,11 @@ cli_apply_usage() {
 		printf "    Show debug information, including activation logs and verbose outputs.\n"
 		echo
 
+		# :flag.usage
+		printf "  %s\n" "--no-eval-cache"
+		printf "    Disable Nix flake evaluation cache.\n"
+		echo
+
 		# :command.usage_fixed_flags
 		printf "  %s\n" "--help, -h"
 		printf "    Show this help\n"
@@ -409,6 +414,10 @@ cli_apply_command() {
 			command+=("${args[host]}")
 		fi
 
+		if [[ -n "${args['--no-eval-cache']}" ]]; then
+			command+=("--" "--no-eval-cache")
+		fi
+
 		"${command[@]}"
 	}
 
@@ -448,6 +457,10 @@ cli_apply_command() {
 
 		if [[ -n "${args[host]}" ]]; then
 			command+=("${args[host]}")
+		fi
+
+		if [[ -n "${args['--no-eval-cache']}" ]]; then
+			command+=("--" "--no-eval-cache")
 		fi
 
 		"${command[@]}"
@@ -903,6 +916,14 @@ cli_apply_parse_requirements() {
 
 				# :flag.case_no_arg
 				args['--debug']=1
+				shift
+				;;
+
+			# :flag.case
+			--no-eval-cache)
+
+				# :flag.case_no_arg
+				args['--no-eval-cache']=1
 				shift
 				;;
 
