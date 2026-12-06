@@ -61,8 +61,6 @@
 
       flake =
         let
-          mylib = import ./lib { lib = inputs.nixpkgs.lib; };
-
           # Helper for creating our custom callPackage logic based on standard instantiation
           mkCallPackage =
             system:
@@ -82,7 +80,6 @@
                 pkgs
                 unstablepkgs
                 mypkgs
-                mylib
                 system
                 ;
               nixpkgs = inputs.nixpkgs;
@@ -132,7 +129,6 @@
                     pkgs
                     unstablepkgs
                     mypkgs
-                    mylib
                     system
                     ;
                   nixpkgs = inputs.nixpkgs;

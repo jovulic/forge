@@ -47,6 +47,14 @@ apply_system() {
 	fi
 
 	"${command[@]}"
+
+	if command -v passage-sync >/dev/null 2>&1; then
+		local sync_cmd=("passage-sync")
+		if [[ -n "${args['--dry']}" ]]; then
+			sync_cmd+=("--dry")
+		fi
+		"${sync_cmd[@]}"
+	fi
 }
 
 apply_home() {

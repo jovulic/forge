@@ -69,3 +69,11 @@ commands:
         help: The dot-separated attribute path to lookup (e.g., appimageTools.wrapType2).
         required: true
     dependencies: [nix]
+  - name: secrets
+    help: Sync system secrets from passage.
+    flags:
+      - long: --dry
+        help: Print actions without performing them.
+      - long: --force
+        help: Re-render all templates even if unchanged.
+    dependencies: [figlet]

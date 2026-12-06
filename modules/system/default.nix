@@ -86,7 +86,7 @@
     ./openrgb
     ./openssl.nix
     ./opentablet.nix
-    ./passage.nix
+    ./passage
     ./pdf.nix
     ./pipedream.nix
     ./plover.nix

@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  mylib,
   ...
 }:
 let
@@ -32,7 +31,7 @@ with lib;
       '';
     };
 
-    home.file.".kube/config-homelab.yaml" = {
+    forge.home.passage.templates.".kube/config-homelab.yaml" = {
       text = ''
         apiVersion: v1
         clusters:
@@ -56,7 +55,7 @@ with lib;
         - name: me
           user:
             client-certificate-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNzVENDQWxpZ0F3SUJBZ0lVR0VDY2xKbDNsRmMyVVpQdTE1TVc3b1ZRSDlZd0NnWUlLb1pJemowRUF3SXcKT2pFUU1BNEdBMVVFQ2hNSFNHOXRaV3hoWWpFT01Bd0dBMVVFQ3hNRlNHOXpkSE14RmpBVUJnTlZCQU1URFV0MQpZbVZ5Ym1WMFpYTWdRMEV3SGhjTk1qWXdNekF4TURRd09UQXdXaGNOTWpZd016TXhNRFF3T1RBd1dqQXhNUmN3CkZRWURWUVFLRXc1emVYTjBaVzA2YldGemRHVnljekVXTUJRR0ExVUVBeE1OWTJ4MWMzUmxjaTFoWkcxcGJqQ0MKQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFEZ2dFUEFEQ0NBUW9DZ2dFQkFOaWhBNzdhemsxa1MxYlduSnA2K2pUWgpkQjhCNFAyZTU0VndvRWg1Q1VNU3ovQ0wxYjN6OWUrOGQwUUo1WUF1eitvN2QvMGhYWWtlUlhGVGJTK25TTzZwClV0TlFiUCtQR1hncDZ5T2lpaytOM0dudnZkTFQ5Wi9EY1ZZWkF1S3Rqbk5JbkNuWC9LZlN3TitReWZVdm9mK2EKRWQwNFJTZG12N2tmbk9hWHBidzNTYXhsMGxraTkwYnRtSlhoRjAranJIeWVNeW1YYUVLQS95bmxuczFKWVUzdwprRmU5ZHZtUkxYK01KS0wvU3llUHhnV1ViTFExSyt4Z3haRkRieDhtL24vT1FaK1NEY0dWN1VhMVU3bS9KdStMClZXNnZhbE9UMXlFSlFzVGJ5QmNYUFNZY1ltYm0vb0xmanRLQmdGcGtESnJlb1JXRlZ4UEx3ZW5hRkhsT2ZBTUMKQXdFQUFhTjZNSGd3RGdZRFZSMFBBUUgvQkFRREFnZUFNQXdHQTFVZEV3RUIvd1FDTUFBd0hRWURWUjBPQkJZRQpGQ25lY3U0bVV0Y3Q1V3FJQzlkOVoyODdCd1RQTUI4R0ExVWRJd1FZTUJhQUZMckJtNy9jdWptbGF4MmdoczZVCkJOSlVFTUhETUJnR0ExVWRFUVFSTUErQ0RXTnNkWE4wWlhJdFlXUnRhVzR3Q2dZSUtvWkl6ajBFQXdJRFJ3QXcKUkFJZ1FxeUpabS9qdU9wRTZPd21NOWplekQ4Qm05Vkdhb2JKREtaYThGK2RyRDhDSUhqWHkzdEFoUC84dURWWQpBaHM4TEh5TDRoQWEzdk9aNVF0VUpPVUlZZzdvCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
-            client-key-data: ${mylib.passageSecret "homelab/kubernetes/client-cert-key-data"}
+            client-key-data: {{passage:homelab/kubernetes/client-cert-key-data}}
         - name: me-oidc
           user:
             exec:
@@ -67,7 +66,7 @@ with lib;
               - get-token
               - --oidc-issuer-url=https://identity.lab/oauth2/openid/kubernetes
               - --oidc-client-id=kubernetes
-              - --oidc-client-secret=${mylib.passageSecret "homelab/identity/kubernetes"}
+              - --oidc-client-secret={{passage:homelab/identity/kubernetes}}
               - --oidc-extra-scope=email
       '';
     };

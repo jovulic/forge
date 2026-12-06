@@ -26,12 +26,13 @@ cli_usage() {
 	echo
 	# :command.usage_commands
 	printf "%s\n" "Commands:"
-	printf "  %s   Regenerate bashly.\n" "bashly"
-	printf "  %s   Apply configuration.\n" "apply "
-	printf "  %s   Update flake dependencies.\n" "update"
-	printf "  %s   Perform garbage collection.\n" "clean "
-	printf "  %s   Test host system configurations or custom package builds.\n" "test  "
-	printf "  %s   Lookup the Nix source code position of a specific attribute (e.g., appimageTools.wrapType2, lib.makeBinPath).\n" "lookup"
+	printf "  %s   Regenerate bashly.\n" "bashly "
+	printf "  %s   Apply configuration.\n" "apply  "
+	printf "  %s   Update flake dependencies.\n" "update "
+	printf "  %s   Perform garbage collection.\n" "clean  "
+	printf "  %s   Test host system configurations or custom package builds.\n" "test   "
+	printf "  %s   Lookup the Nix source code position of a specific attribute (e.g., appimageTools.wrapType2, lib.makeBinPath).\n" "lookup "
+	printf "  %s   Sync system secrets from passage.\n" "secrets"
 	echo
 
 	# :command.long_usage
@@ -288,6 +289,38 @@ cli_lookup_usage() {
 	fi
 }
 
+# :command.usage
+cli_secrets_usage() {
+	printf "cli secrets - Sync system secrets from passage.\n\n"
+
+	printf "%s\n" "Usage:"
+	printf "  cli secrets [OPTIONS]\n"
+	printf "  cli secrets --help | -h\n"
+	echo
+
+	# :command.long_usage
+	if [[ -n "$long_usage" ]]; then
+		printf "%s\n" "Options:"
+
+		# :command.usage_flags
+		# :flag.usage
+		printf "  %s\n" "--dry"
+		printf "    Print actions without performing them.\n"
+		echo
+
+		# :flag.usage
+		printf "  %s\n" "--force"
+		printf "    Re-render all templates even if unchanged.\n"
+		echo
+
+		# :command.usage_fixed_flags
+		printf "  %s\n" "--help, -h"
+		printf "    Show this help\n"
+		echo
+
+	fi
+}
+
 # :command.normalize_input
 # :command.normalize_input_function
 normalize_input() {
@@ -419,6 +452,14 @@ cli_apply_command() {
 		fi
 
 		"${command[@]}"
+
+		if command -v passage-sync >/dev/null 2>&1; then
+			local sync_cmd=("passage-sync")
+			if [[ -n "${args['--dry']}" ]]; then
+				sync_cmd+=("--dry")
+			fi
+			"${sync_cmd[@]}"
+		fi
 	}
 
 	apply_home() {
@@ -664,6 +705,35 @@ cli_lookup_command() {
 
 }
 
+# :command.function
+cli_secrets_command() {
+
+	# src/secrets_command.sh
+	# shellcheck shell=bash
+
+	set -efo pipefail
+
+	echo "secrets" | figlet
+
+	if ! command -v passage-sync >/dev/null 2>&1; then
+		echo "error: 'passage-sync' is not installed. Apply your system configuration first." >&2
+		exit 1
+	fi
+
+	command=("passage-sync")
+
+	if [[ -n "${args['--dry']}" ]]; then
+		command+=("--dry")
+	fi
+
+	if [[ -n "${args['--force']}" ]]; then
+		command+=("--force")
+	fi
+
+	"${command[@]}"
+
+}
+
 # :command.parse_requirements
 parse_requirements() {
 	# :command.fixed_flags_filter
@@ -733,6 +803,13 @@ parse_requirements() {
 			action="lookup"
 			shift
 			cli_lookup_parse_requirements "$@"
+			shift $#
+			;;
+
+		secrets)
+			action="secrets"
+			shift
+			cli_secrets_parse_requirements "$@"
 			shift $#
 			;;
 
@@ -1308,6 +1385,80 @@ cli_lookup_parse_requirements() {
 
 }
 
+# :command.parse_requirements
+cli_secrets_parse_requirements() {
+	# :command.fixed_flags_filter
+	while [[ $# -gt 0 ]]; do
+		key="$1"
+		case "$key" in
+			--help | -h)
+				long_usage=yes
+				cli_secrets_usage
+				exit
+				;;
+
+			*)
+				break
+				;;
+
+		esac
+	done
+
+	# :command.dependencies_filter
+	missing_deps=
+	# :dependency.filter
+	if ! command -v figlet >/dev/null 2>&1; then
+		printf "missing dependency: figlet\n" >&2
+		missing_deps=1
+	else
+		deps['figlet']="$(command -v figlet | head -n1)"
+	fi
+
+	if [[ -n $missing_deps ]]; then
+		exit 1
+	fi
+
+	# :command.command_filter
+	action="secrets"
+
+	# :command.parse_requirements_while
+	while [[ $# -gt 0 ]]; do
+		key="$1"
+		case "$key" in
+			# :flag.case
+			--dry)
+
+				# :flag.case_no_arg
+				args['--dry']=1
+				shift
+				;;
+
+			# :flag.case
+			--force)
+
+				# :flag.case_no_arg
+				args['--force']=1
+				shift
+				;;
+
+			-?*)
+				printf "invalid option: %s\n" "$key" >&2
+				exit 1
+				;;
+
+			*)
+				# :command.parse_requirements_case
+				# :command.parse_requirements_case_simple
+				printf "invalid argument: %s\n" "$key" >&2
+				exit 1
+
+				;;
+
+		esac
+	done
+
+}
+
 # :command.initialize
 initialize() {
 	declare -g version="0.1.0"
@@ -1336,6 +1487,7 @@ run() {
 		"clean") cli_clean_command ;;
 		"test") cli_test_command ;;
 		"lookup") cli_lookup_command ;;
+		"secrets") cli_secrets_command ;;
 	esac
 }
 

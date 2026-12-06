@@ -29,6 +29,7 @@
     ./network.nix
     ./openrazer.nix
     ./openrgb.nix
+    ./passage
     ./plover.nix
     ./polyaxon.nix
     ./screenshot

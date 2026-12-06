@@ -4,14 +4,13 @@
   system,
   unstablepkgs,
   mypkgs,
-  mylib,
   chaotic,
   ...
 }:
 nixpkgs.lib.nixosSystem {
   inherit system;
   specialArgs = {
-    inherit unstablepkgs mypkgs mylib;
+    inherit unstablepkgs mypkgs;
   };
   modules = [
     chaotic.nixosModules.default
