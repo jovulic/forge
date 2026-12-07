@@ -70,7 +70,11 @@ commands:
         required: true
     dependencies: [nix]
   - name: secrets
-    help: Sync system secrets from passage.
+    help: Sync system and home secrets from passage.
+    args:
+      - name: scope
+        help: Sync a specific scope.
+        allowed: [system, home]
     flags:
       - long: --dry
         help: Print actions without performing them.

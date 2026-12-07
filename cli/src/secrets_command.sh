@@ -11,6 +11,10 @@ fi
 
 command=("passage-sync")
 
+if [[ -n "${args[scope]}" ]]; then
+	command+=("${args[scope]}")
+fi
+
 if [[ -n "${args['--dry']}" ]]; then
 	command+=("--dry")
 fi

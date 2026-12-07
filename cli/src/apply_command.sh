@@ -49,7 +49,7 @@ apply_system() {
 	"${command[@]}"
 
 	if command -v passage-sync >/dev/null 2>&1; then
-		local sync_cmd=("passage-sync")
+		local sync_cmd=("passage-sync" "system")
 		if [[ -n "${args['--dry']}" ]]; then
 			sync_cmd+=("--dry")
 		fi
@@ -100,6 +100,14 @@ apply_home() {
 	fi
 
 	"${command[@]}"
+
+	if command -v passage-sync >/dev/null 2>&1; then
+		local sync_cmd=("passage-sync" "home")
+		if [[ -n "${args['--dry']}" ]]; then
+			sync_cmd+=("--dry")
+		fi
+		"${sync_cmd[@]}"
+	fi
 }
 
 sudo -v # refresh sudo

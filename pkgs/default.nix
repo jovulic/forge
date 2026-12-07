@@ -2,6 +2,7 @@
 let
   age = pkgs.callPackage ./age { };
   age-plugin-yubikey = pkgs.callPackage ./age-plugin-yubikey { };
+  passage-sync = pkgs.callPackage ./passage-sync { };
   rage = pkgs.callPackage ./rage { };
   nix-shell-builtin = pkgs.callPackage ./nix-shell-builtin { };
   mcp-hub = pkgs.callPackage ./mcp-hub { };
@@ -15,6 +16,7 @@ in
 {
   inherit age;
   inherit age-plugin-yubikey;
+  inherit passage-sync;
   inherit rage;
   inherit nix-shell-builtin;
   inherit mcp-hub;

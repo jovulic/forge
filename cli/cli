@@ -32,7 +32,7 @@ cli_usage() {
 	printf "  %s   Perform garbage collection.\n" "clean  "
 	printf "  %s   Test host system configurations or custom package builds.\n" "test   "
 	printf "  %s   Lookup the Nix source code position of a specific attribute (e.g., appimageTools.wrapType2, lib.makeBinPath).\n" "lookup "
-	printf "  %s   Sync system secrets from passage.\n" "secrets"
+	printf "  %s   Sync system and home secrets from passage.\n" "secrets"
 	echo
 
 	# :command.long_usage
@@ -291,10 +291,10 @@ cli_lookup_usage() {
 
 # :command.usage
 cli_secrets_usage() {
-	printf "cli secrets - Sync system secrets from passage.\n\n"
+	printf "cli secrets - Sync system and home secrets from passage.\n\n"
 
 	printf "%s\n" "Usage:"
-	printf "  cli secrets [OPTIONS]\n"
+	printf "  cli secrets [SCOPE] [OPTIONS]\n"
 	printf "  cli secrets --help | -h\n"
 	echo
 
@@ -316,6 +316,15 @@ cli_secrets_usage() {
 		# :command.usage_fixed_flags
 		printf "  %s\n" "--help, -h"
 		printf "    Show this help\n"
+		echo
+
+		# :command.usage_args
+		printf "%s\n" "Arguments:"
+
+		# :argument.usage
+		printf "  %s\n" "SCOPE"
+		printf "    Sync a specific scope.\n"
+		printf "    %s\n" "Allowed: system, home"
 		echo
 
 	fi
@@ -454,7 +463,7 @@ cli_apply_command() {
 		"${command[@]}"
 
 		if command -v passage-sync >/dev/null 2>&1; then
-			local sync_cmd=("passage-sync")
+			local sync_cmd=("passage-sync" "system")
 			if [[ -n "${args['--dry']}" ]]; then
 				sync_cmd+=("--dry")
 			fi
@@ -505,6 +514,14 @@ cli_apply_command() {
 		fi
 
 		"${command[@]}"
+
+		if command -v passage-sync >/dev/null 2>&1; then
+			local sync_cmd=("passage-sync" "home")
+			if [[ -n "${args['--dry']}" ]]; then
+				sync_cmd+=("--dry")
+			fi
+			"${sync_cmd[@]}"
+		fi
 	}
 
 	sudo -v # refresh sudo
@@ -721,6 +738,10 @@ cli_secrets_command() {
 	fi
 
 	command=("passage-sync")
+
+	if [[ -n "${args[scope]}" ]]; then
+		command+=("${args[scope]}")
+	fi
 
 	if [[ -n "${args['--dry']}" ]]; then
 		command+=("--dry")
@@ -1449,13 +1470,25 @@ cli_secrets_parse_requirements() {
 			*)
 				# :command.parse_requirements_case
 				# :command.parse_requirements_case_simple
-				printf "invalid argument: %s\n" "$key" >&2
-				exit 1
+				# :argument.case
+				if [[ -z ${args['scope']+x} ]]; then
+					args['scope']=$1
+					shift
+				else
+					printf "invalid argument: %s\n" "$key" >&2
+					exit 1
+				fi
 
 				;;
 
 		esac
 	done
+
+	# :command.whitelist_filter
+	if [[ -n ${args['scope']:-} ]] && [[ ! ${args['scope']:-} =~ ^(system|home)$ ]]; then
+		printf "%s\n" "scope must be one of: system, home" >&2
+		exit 1
+	fi
 
 }
 

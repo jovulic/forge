@@ -25,10 +25,6 @@ let
         --argv0 "$pname"
     '';
   });
-  passage-sync = pkgs.writeScriptBin "passage-sync" ''
-    #!${pkgs.python3}/bin/python3
-    ${builtins.readFile ./sync.py}
-  '';
   manifest = builtins.toJSON (
     lib.mapAttrs (
       target: tmpl: {
@@ -100,7 +96,7 @@ with lib;
 
     environment.systemPackages = [
       passage
-      passage-sync
+      mypkgs.passage-sync
       mypkgs.age
       mypkgs.rage
       age-plugin-yubikey
