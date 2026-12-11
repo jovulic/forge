@@ -11,16 +11,14 @@ let
   # poke gpg-agent (OpenPGP), which would close PIV and wipe the PIV PIN cache.
   age-plugin-yubikey = pkgs.writeShellScriptBin "age-plugin-yubikey" ''
     unset SSH_AUTH_SOCK
-    exec "${mypkgs.age-plugin-yubikey}/bin/age-plugin-yubikey" "$@"
+    exec "${pkgs.age-plugin-yubikey}/bin/age-plugin-yubikey" "$@"
   '';
-  passage = (pkgs.passage.override {
-    age = mypkgs.age;
-  }).overrideAttrs (old: {
+  passage = pkgs.passage.overrideAttrs (old: {
     postInstall = ''
-      substituteInPlace $out/bin/passage --replace 'PROGRAM="''${0##*/}"' 'PROGRAM=passage'
+      substituteInPlace $out/bin/passage --replace-fail 'PROGRAM="''${0##*/}"' 'PROGRAM=passage'
       wrapProgram $out/bin/passage \
-        --prefix PATH : "$extraPath:${lib.makeBinPath [ mypkgs.rage age-plugin-yubikey pkgs.pinentry-qt ]}" \
-        --set-default PASSAGE_AGE "${mypkgs.rage}/bin/rage" \
+        --prefix PATH : "$extraPath:${lib.makeBinPath [ pkgs.rage age-plugin-yubikey pkgs.pinentry-qt ]}" \
+        --set-default PASSAGE_AGE "${pkgs.rage}/bin/rage" \
         --set-default PINENTRY_PROGRAM "${pkgs.pinentry-qt}/bin/pinentry" \
         --argv0 "$pname"
     '';
@@ -97,8 +95,8 @@ with lib;
     environment.systemPackages = [
       passage
       mypkgs.passage-sync
-      mypkgs.age
-      mypkgs.rage
+      pkgs.age
+      pkgs.rage
       age-plugin-yubikey
       (pkgs.writeShellScriptBin "dpassage" ''
         store="''${PASSAGE_DIR:-$HOME/.passage/store}"

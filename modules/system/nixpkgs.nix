@@ -25,6 +25,7 @@ with lib;
             lib: pkg:
             builtins.elem (lib.getName pkg) [
               "discord"
+              "discord-unwrapped"
               "google-chrome"
               "hd2arsenal"
               "via"

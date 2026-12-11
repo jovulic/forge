@@ -20,7 +20,7 @@ with lib;
   };
   config = mkIf cfg.enable {
     environment.systemPackages = [
-      pkgs.texlive.combined.scheme-full
+      pkgs.texliveFull
     ];
   };
 }

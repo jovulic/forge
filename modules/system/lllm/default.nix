@@ -85,10 +85,10 @@ with lib;
       environment = {
         HSA_OVERRIDE_GFX_VERSION = "10.3.0"; # RX 6800 compatibility
         HF_HOME = "/var/cache/llama/huggingface";
-        LLAMA_CACHE = "/var/cache/llama/llama.cpp"; # writable local cache for metadata
+        LLAMA_CACHE = lib.mkForce "/var/cache/llama/llama.cpp"; # writable local cache for metadata
       };
       serviceConfig = {
-        CacheDirectory = "llama";
+        CacheDirectory = lib.mkForce "llama";
         SupplementaryGroups = [
           "video"
           "render"

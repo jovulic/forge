@@ -19,7 +19,7 @@ with lib;
   };
   config = mkIf cfg.enable {
     environment.systemPackages = [
-      pkgs.awscli
+      pkgs.awscli2
       pkgs.aws-mfa
     ];
   };

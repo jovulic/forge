@@ -71,7 +71,6 @@
     ./mako.nix
     ./matrix.nix
     ./media.nix
-    ./minio.nix
     ./mpv.nix
     ./nemo.nix
     ./neovim.nix

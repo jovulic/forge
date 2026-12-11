@@ -93,15 +93,11 @@ with lib;
         efi.canTouchEfiVariables = true;
       };
       initrd = {
-        systemd = {
-          enable = true;
-        };
         luks = {
           devices = {
             "${cfg.luksDeviceName}" = {
               device = cfg.luksDevice;
               crypttabExtraOpts = [ "fido2-device=auto" ];
-              preLVM = true;
               allowDiscards = true;
             };
           };

@@ -1,5 +1,5 @@
 { pkgs, ... }:
-pkgs.appimageTools.wrapType1 {
+pkgs.appimageTools.wrapType2 {
   pname = "plover";
   version = "v4.0.0.dev12";
   src = pkgs.fetchurl {
