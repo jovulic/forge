@@ -44,6 +44,6 @@
     ./waybar
     ./xdg.nix
     ./yazi
-    ./yubikey.nix
+    ./yubikey
   ];
 }
