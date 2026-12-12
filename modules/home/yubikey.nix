@@ -40,7 +40,7 @@ with lib;
           Environment = [
             "PATH=${lib.makeBinPath [ pkgs.gnupg ]}:/run/current-system/sw/bin"
           ];
-          ExecStart = "${pkgs.yubikey-touch-detector}/bin/yubikey-touch-detector -libnotify";
+          ExecStart = "${pkgs.yubikey-touch-detector}/bin/yubikey-touch-detector --notify";
           RestartSec = 5;
           Restart = "always";
         };
