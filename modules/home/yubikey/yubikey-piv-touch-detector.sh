@@ -26,17 +26,17 @@ trap cleanup EXIT
 trap 'exit 0' INT TERM
 
 while true; do
-  if pgrep -u "$UID" -f '^([^ ]*/)?age-plugin-yubikey .*--age-plugin[= ]identity-v1' >/dev/null 2>&1 \
-    && ! pgrep -u "$UID" pinentry >/dev/null 2>&1; then
+  if pgrep -u "$UID" -f '^([^ ]*/)?age-plugin-yubikey .*--age-plugin[= ]identity-v1' >/dev/null 2>&1 &&
+    ! pgrep -u "$UID" pinentry >/dev/null 2>&1; then
     streak=$((streak + 1))
-    if (( streak >= threshold )) && [[ -z "$nid" ]]; then
+    if ((streak >= threshold)) && [[ -z "$nid" ]]; then
       out="$(timeout 2 gdbus call --session \
         --dest org.freedesktop.Notifications \
         --object-path /org/freedesktop/Notifications \
         --method org.freedesktop.Notifications.Notify \
         "yubikey-touch-detector" 0 "" \
         "YubiKey is waiting for a touch" \
-        "Touch your YubiKey to continue (piv)." \
+        "Touch your YubiKey to continue." \
         "[]" '{"urgency": <byte 1>, "transient": <true>}' 0 2>/dev/null || true)"
       if [[ "$out" =~ ([0-9]+), ]]; then
         nid="${BASH_REMATCH[1]}"
