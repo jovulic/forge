@@ -49,7 +49,7 @@ Game and desktop streaming host ([Sunshine](https://docs.lizardbyte.dev/projects
    - **iOS / iPadOS**: App Store
    - **Desktop**: [moonlight-stream.org](https://moonlight-stream.org/)
 
-2. Connect the host and client to the same network (Ethernet on the host and 5 GHz / Wi-Fi 6 on mobile work best).
+2. Connect the host and client to the same network.
 
 3. Open Moonlight and select your host. If it does not show up automatically, tap `+` and enter the host IP (`ip -4 addr`).
 
