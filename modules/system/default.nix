@@ -108,6 +108,7 @@
     ./sshuttle.nix
     ./steam
     ./sudo.nix
+    ./sunshine
     ./sway.nix
     ./sxiv.nix
     ./terminal.nix

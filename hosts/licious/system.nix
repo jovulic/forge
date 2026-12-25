@@ -148,6 +148,7 @@ nixpkgs.lib.nixosSystem {
             };
             light.enable = false;
             steam.enable = true;
+            sunshine.enable = true;
             wowup.enable = true;
             virtualgl.enable = true;
           };
