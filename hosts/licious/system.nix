@@ -148,7 +148,47 @@ nixpkgs.lib.nixosSystem {
             };
             light.enable = false;
             steam.enable = true;
-            sunshine.enable = true;
+            sunshine = {
+              enable = true;
+              settings = {
+                capture = "wlr";
+                encoder = "vaapi";
+                output_name = "DP-1";
+              };
+              applications = {
+                apps = [
+                  {
+                    name = "Desktop";
+                    image-path = "desktop.png";
+                  }
+                  {
+                    name = "Battle.net";
+                    detached = [
+                      "setsid steam steam://rungameid/17320612423350091776"
+                    ];
+                    prep-cmd = [
+                      {
+                        do = "swaymsg focus output DP-1";
+                        undo = "";
+                      }
+                    ];
+                  }
+                  {
+                    name = "Steam Big Picture";
+                    detached = [
+                      "setsid steam steam://open/bigpicture"
+                    ];
+                    prep-cmd = [
+                      {
+                        do = "swaymsg focus output DP-1";
+                        undo = "setsid steam steam://close/bigpicture";
+                      }
+                    ];
+                    image-path = "steam.png";
+                  }
+                ];
+              };
+            };
             wowup.enable = true;
             virtualgl.enable = true;
           };

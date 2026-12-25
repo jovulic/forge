@@ -10,16 +10,23 @@ Game and desktop streaming host ([Sunshine](https://docs.lizardbyte.dev/projects
 - Avahi discovery on the local network
 - Autostart with `graphical-session.target`
 
-`settings` and `applications` are left unset so the web UI stays editable (setting them in Nix locks Sunshine to a read-only config file).
+`settings` and `applications` can be managed declaratively in Nix. When set, those web UI tabs become read-only because Nix generates the config file in `/nix/store`. Admin login credentials and paired clients are stored separately in `~/.config/sunshine/sunshine_state.json` and stay writable.
 
 ## Required Setup
 
 ### 1. Host
 
-1. Enable the module in your host's `system.nix`:
+1. Configure the module in your host's `system.nix`:
 
    ```nix
-   forge.system.sunshine.enable = true;
+   forge.system.sunshine = {
+     enable = true;
+     settings = {
+       capture = "wlr";        # Sway/wlroots; avoids the portal screen picker on startup
+       encoder = "vaapi";      # vaapi (AMD/Intel) or nvenc (NVIDIA)
+       output_name = "<output>"; # check with: swaymsg -t get_outputs
+     };
+   };
    ```
 
 2. Apply the config:
@@ -28,7 +35,7 @@ Game and desktop streaming host ([Sunshine](https://docs.lizardbyte.dev/projects
    cli apply system <host>
    ```
 
-3. Log out and back into Wayland (or reboot) so the new groups, udev rules, and `CAP_SYS_ADMIN` wrapper take effect.
+3. On first install, log out and back into Wayland (or reboot) so the new groups, udev rules, and `CAP_SYS_ADMIN` wrapper take effect.
 
 4. Check that Sunshine is running:
 
@@ -38,10 +45,6 @@ Game and desktop streaming host ([Sunshine](https://docs.lizardbyte.dev/projects
 
 5. Open `https://localhost:47990`, accept the self-signed certificate, and create an admin login.
 
-6. In **Configuration → Audio/Video**:
-   - **Output Name**: Pick the monitor to capture (`swaymsg -t get_outputs` lists names).
-   - **Video Encoder**: Pick your GPU encoder (**VA-API** for AMD/Intel, **NVENC** for NVIDIA).
-
 ### 2. Client (Moonlight)
 
 1. Install Moonlight:
@@ -49,7 +52,7 @@ Game and desktop streaming host ([Sunshine](https://docs.lizardbyte.dev/projects
    - **iOS / iPadOS**: App Store
    - **Desktop**: [moonlight-stream.org](https://moonlight-stream.org/)
 
-2. Connect the host and client to the same network.
+2. Connect the host and client to the same network (Ethernet on the host and 5 GHz / Wi-Fi 6 on mobile work best).
 
 3. Open Moonlight and select your host. If it does not show up automatically, tap `+` and enter the host IP (`ip -4 addr`).
 
@@ -69,6 +72,7 @@ Game and desktop streaming host ([Sunshine](https://docs.lizardbyte.dev/projects
 
 ## Optional
 
+- **Declarative apps**: Set `forge.system.sunshine.applications.apps` in Nix for custom launchers and `prep-cmd` hooks (such as focusing the target Sway output). Setting it replaces Sunshine's default app list; leave it unset to edit apps in the web UI.
 - **Moonlight quality settings**: Match your output resolution (or `1080p`), `60+ FPS`, `HEVC` (or `AV1` if supported), `15–30 Mbps` on Wi-Fi, and **Trackpad** touch mode.
 - **Pin direct touch to one monitor (Sway)**: Only needed for **Direct Touchscreen** mode on multi-monitor setups. Run `swaymsg -t get_inputs` while connected, then add this to your Sway config:
 
@@ -86,7 +90,6 @@ Game and desktop streaming host ([Sunshine](https://docs.lizardbyte.dev/projects
   swaymsg output <HEADLESS-N> unplug
   ```
 
-- **Custom apps**: Add launch entries in the web UI under **Applications**.
 - **Remote access**: Use a private VPN (Tailscale or WireGuard) instead of opening Sunshine ports to the internet.
 - **Idle / lock**: Active input keeps the session awake, but if the screen is already locked or powered off (DPMS), unlock/wake it first.
 
