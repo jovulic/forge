@@ -36,7 +36,7 @@ while true; do
         --method org.freedesktop.Notifications.Notify \
         "yubikey-touch-detector" 0 "" \
         "YubiKey is waiting for a touch" \
-        "Touch your YubiKey to continue." \
+        "Touch your YubiKey to continue. (piv)" \
         "[]" '{"urgency": <byte 1>, "transient": <true>}' 0 2>/dev/null || true)"
       if [[ "$out" =~ ([0-9]+), ]]; then
         nid="${BASH_REMATCH[1]}"
